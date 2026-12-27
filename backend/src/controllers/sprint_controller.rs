@@ -1,6 +1,6 @@
-use gritshield::database::GritRepository;
-use gritshield::http::response::HttpStatus;
-use gritshield::prelude::*;
+use gritton::database::GritRepository;
+use gritton::http::response::HttpStatus;
+use gritton::prelude::*;
 use serde::Serialize;
 use std::sync::Arc;
 

@@ -4,7 +4,7 @@ use serde_aux::field_attributes::{
     deserialize_option_number_from_string,
 };
 use chrono::NaiveDate;
-use gritshield::GritSanitizer;
+use gritton::GritSanitizer;
 
 #[derive(Deserialize, GritSanitizer, Debug)]
 pub struct CreateIssuePayload {

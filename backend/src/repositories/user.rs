@@ -1,8 +1,8 @@
 use crate::models::user;
 use crate::security::password;
-use gritshield::GritAdmin;
-use gritshield::GritComponent;
-use gritshield::database::GritRepository;
+use gritton::GritAdmin;
+use gritton::GritComponent;
+use gritton::database::GritRepository;
 use sea_orm::ActiveModelTrait;
 use sea_orm::ActiveValue::Set;
 use sea_orm::ColumnTrait;

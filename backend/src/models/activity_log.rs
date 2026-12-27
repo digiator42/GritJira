@@ -1,6 +1,6 @@
 use chrono::NaiveDateTime;
-use gritshield::deps::sea_orm::entity::prelude::*;
-use gritshield::{GritModel, GritRelation};
+use gritton::deps::sea_orm::entity::prelude::*;
+use gritton::{GritModel, GritRelation};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, DeriveEntityModel, Serialize, Deserialize, GritModel)]

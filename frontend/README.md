@@ -1,12 +1,12 @@
 # Grit Jira — Next.js frontend
 
 Modern Jira-style project tracking UI for the GritJira Rust backend
-(GritShield + SeaORM + PostgreSQL). The Next.js app talks to the JSON-only
+(Gritton + SeaORM + PostgreSQL). The Next.js app talks to the JSON-only
 API exposed by the Rust server, proxied in dev to avoid CORS.
 
 ## Architecture
 
-- **Backend** (`../backend`): Rust (GritShield framework). Serves a
+- **Backend** (`../backend`): Rust (Gritton framework). Serves a
   JSON-only API under `/api/v1`, owns sessions (`GSESSION_ID` cookie) and is
   the single source of truth. Postgres DB required.
 - **Frontend** (this directory): Next.js 15 (App Router) + React 19 +

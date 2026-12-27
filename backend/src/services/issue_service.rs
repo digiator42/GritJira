@@ -1,8 +1,8 @@
 use chrono::Utc;
-use gritshield::GritComponent;
-use gritshield::GritJobExt;
-use gritshield::database::repository::JqlCompiler;
-use gritshield::routing::RequestContext;
+use gritton::GritComponent;
+use gritton::GritJobExt;
+use gritton::database::repository::JqlCompiler;
+use gritton::routing::RequestContext;
 use sea_orm::ActiveValue::Set;
 use sea_orm::DatabaseConnection;
 use sea_orm::DbErr;
@@ -51,7 +51,7 @@ impl IssueService {
         payload: CreateIssuePayload,
         project_id: i32,
         reporter_id: i32,
-        ctx: &gritshield::routing::RequestContext,
+        ctx: &gritton::routing::RequestContext,
     ) -> Result<issue::Model, DbErr> {
         let active_sprint_id = self
             .sprint_repo
@@ -84,7 +84,7 @@ impl IssueService {
         // 2. Queue Email Digest Notification Job in Background
         let job = SendIssueDigestJob {
             issue_id: issue.id,
-            recipient_emails: vec!["team-lead@gritshield.io".to_string()],
+            recipient_emails: vec!["team-lead@gritton.io".to_string()],
         };
         let _ = job.enqueue().await;
 
@@ -139,7 +139,7 @@ impl IssueService {
         issue_id: i32,
         payload: AddCommentPayload,
         author_id: i32,
-        ctx: &gritshield::routing::RequestContext,
+        ctx: &gritton::routing::RequestContext,
     ) -> Result<comment::Model, DbErr> {
         let comment = self
             .comment_repo

@@ -1,6 +1,6 @@
 use crate::models::{IssueTypeModel, issue_type};
-use gritshield::database::GritRepository;
-use gritshield::{GritAdmin, GritComponent};
+use gritton::database::GritRepository;
+use gritton::{GritAdmin, GritComponent};
 use sea_orm::{ActiveModelTrait, ColumnTrait, DatabaseConnection, DbErr, EntityTrait, QueryFilter, QueryOrder, Set};
 
 #[derive(Clone, GritAdmin, GritComponent)]

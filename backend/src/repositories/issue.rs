@@ -1,6 +1,6 @@
 use crate::models::{IssueModel, issue};
-use gritshield::database::GritRepository;
-use gritshield::{GritAdmin, GritComponent};
+use gritton::database::GritRepository;
+use gritton::{GritAdmin, GritComponent};
 use sea_orm::FromQueryResult;
 use sea_orm::{ActiveModelTrait, DatabaseConnection, DbErr, EntityTrait, Set};
 
@@ -73,7 +73,7 @@ impl IssueRepository {
         IssueModel::find_by_statement(stmt).all(&self.db).await
     }
 
-    /// Fetch issues for a specific sprint using GritShield QueryBuilder
+    /// Fetch issues for a specific sprint using Gritton QueryBuilder
     pub async fn find_by_sprint(&self, sprint_id: i32) -> Result<Vec<IssueModel>, DbErr> {
         self.query()
             .where_eq(issue::Column::SprintId, sprint_id)
@@ -81,7 +81,7 @@ impl IssueRepository {
             .await
     }
 
-    /// Fetch issues for a specific step/column using GritShield QueryBuilder
+    /// Fetch issues for a specific step/column using Gritton QueryBuilder
     pub async fn find_by_step(&self, step_id: i32) -> Result<Vec<issue::Model>, DbErr> {
         self.query()
             .where_eq(issue::Column::StepId, step_id)
@@ -104,7 +104,7 @@ impl IssueRepository {
             .await
     }
 
-    /// Move an issue to a new step using GritShield's dynamic column updater
+    /// Move an issue to a new step using Gritton's dynamic column updater
     pub async fn update_step(
         &self,
         issue_id: i32,

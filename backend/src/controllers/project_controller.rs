@@ -1,5 +1,5 @@
-use gritshield::GritSanitizer;
-use gritshield::{http::response::HttpStatus, prelude::*};
+use gritton::GritSanitizer;
+use gritton::{http::response::HttpStatus, prelude::*};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::Arc;

@@ -1,4 +1,4 @@
-use gritshield::declare_security_caps;
+use gritton::declare_security_caps;
 
 // ============================================================
 // System Role Tokens

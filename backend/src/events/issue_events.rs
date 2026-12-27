@@ -1,5 +1,5 @@
-use gritshield::event;
-use gritshield::GritEvent;
+use gritton::event;
+use gritton::GritEvent;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 

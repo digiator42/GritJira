@@ -1,4 +1,4 @@
-use gritshield::routing::RequestContext;
+use gritton::routing::RequestContext;
 
 pub mod auth_controller;
 pub mod backlog_controller;

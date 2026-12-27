@@ -1,8 +1,8 @@
 use crate::controllers::get_project_context;
 use crate::repositories::webhook::WebhookRepository;
 use crate::security::caps::ProjectAdmin;
-use gritshield::http::response::HttpStatus;
-use gritshield::{GritSanitizer, prelude::*};
+use gritton::http::response::HttpStatus;
+use gritton::{GritSanitizer, prelude::*};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 

@@ -1,5 +1,5 @@
 use chrono::Utc;
-use gritshield::{GritAdmin, GritComponent};
+use gritton::{GritAdmin, GritComponent};
 use sea_orm::{ActiveModelTrait, DatabaseConnection, EntityTrait, QueryFilter, QueryOrder, Set};
 
 use crate::models::UserModel;

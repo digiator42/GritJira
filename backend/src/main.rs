@@ -1,8 +1,8 @@
-use gritshield::core::AutoWire;
-use gritshield::core::shield::GritShield;
-use gritshield::database::{DbConfig, DbManager};
-use gritshield::middleware::AuthMiddleware;
-use gritshield::{catch, inject, prelude::*};
+use gritton::core::AutoWire;
+use gritton::core::Gritton;
+use gritton::database::{DbConfig, DbManager};
+use gritton::middleware::AuthMiddleware;
+use gritton::{catch, inject, prelude::*};
 use sea_orm::DatabaseConnection;
 use security::caps::*;
 
@@ -60,5 +60,5 @@ async fn main() {
     let dot_schema = AutoWire::export_dot();
     println!("[DI CONTAINER] Dependency Injection Graph:\n{}", dot_schema);
 
-    GritShield::build().router(router).launch();
+    Gritton::build().router(router).launch();
 }

@@ -1,4 +1,4 @@
-use gritshield::{GritAdmin, GritComponent};
+use gritton::{GritAdmin, GritComponent};
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, DatabaseConnection, DbErr, EntityTrait, PaginatorTrait,
     QueryFilter, QueryOrder, Set,

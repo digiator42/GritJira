@@ -1,4 +1,4 @@
-use gritshield::GritComponent;
+use gritton::GritComponent;
 
 #[derive(Clone, GritComponent)]
 pub struct WorkflowEngine {}

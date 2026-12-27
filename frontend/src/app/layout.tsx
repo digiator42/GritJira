@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Grit Jira",
   description:
-    "A Jira-style issue tracker backed by a Rust (GritShield) JSON API.",
+    "A Jira-style issue tracker backed by a Rust (Gritton) JSON API.",
 };
 
 export default function RootLayout({

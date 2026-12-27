@@ -1,7 +1,7 @@
 use crate::models::{SprintModel, sprint};
 use chrono::{Duration, Utc};
-use gritshield::database::GritRepository;
-use gritshield::{GritAdmin, GritComponent};
+use gritton::database::GritRepository;
+use gritton::{GritAdmin, GritComponent};
 use sea_orm::ActiveModelTrait;
 use sea_orm::EntityTrait;
 use sprint::ActiveModel;

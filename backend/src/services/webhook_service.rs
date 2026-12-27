@@ -1,5 +1,5 @@
 use crate::repositories::webhook::WebhookRepository;
-use gritshield::GritComponent;
+use gritton::GritComponent;
 use sea_orm::DatabaseConnection;
 use serde_json::Value;
 use std::io::{Read, Write};

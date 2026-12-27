@@ -1,5 +1,5 @@
-use gritshield::database::GritRepository;
-use gritshield::{GritAdmin, GritComponent};
+use gritton::database::GritRepository;
+use gritton::{GritAdmin, GritComponent};
 use sea_orm::{ActiveModelTrait, DatabaseConnection, DbErr, Set};
 
 use crate::models::{CommentModel, comment};

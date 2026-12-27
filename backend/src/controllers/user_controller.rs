@@ -1,9 +1,9 @@
 use std::sync::Arc;
 use serde::{Deserialize, Serialize};
-use gritshield::GritSanitizer;
-use gritshield::http::response::HttpStatus;
-use gritshield::prelude::*;
-use gritshield::database::GritRepository;
+use gritton::GritSanitizer;
+use gritton::http::response::HttpStatus;
+use gritton::prelude::*;
+use gritton::database::GritRepository;
 use crate::models::user::Model as UserModel;
 use crate::repositories::user::UserRepository;
 use crate::security::caps::ViewBoard;

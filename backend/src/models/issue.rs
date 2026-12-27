@@ -1,4 +1,4 @@
-use gritshield::{GritModel, GritRelation};
+use gritton::{GritModel, GritRelation};
 use sea_orm::entity::prelude::*;
 use serde::{Deserialize, Serialize};
 use chrono::{NaiveDate, NaiveDateTime};

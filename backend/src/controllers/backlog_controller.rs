@@ -1,6 +1,6 @@
-use gritshield::GritSanitizer;
-use gritshield::http::response::HttpStatus;
-use gritshield::prelude::*;
+use gritton::GritSanitizer;
+use gritton::http::response::HttpStatus;
+use gritton::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 

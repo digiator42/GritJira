@@ -1,8 +1,8 @@
 use crate::controllers::get_project_context;
 use crate::repositories::activity_log::ActivityLogRepository;
 use crate::security::caps::ViewBoard;
-use gritshield::http::response::HttpStatus;
-use gritshield::prelude::*;
+use gritton::http::response::HttpStatus;
+use gritton::prelude::*;
 use serde::Serialize;
 use std::sync::Arc;
 

@@ -1,4 +1,4 @@
-use gritshield::{
+use gritton::{
     GritComponent,
     database::repository::{CustomQuerySpec, JqlCompiler},
     security::xss::Sanitizer,

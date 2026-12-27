@@ -48,7 +48,7 @@ pub async fn seed_database(db: &DatabaseConnection) -> Result<(), sea_orm::DbErr
     // ============================================================
     let project = project::ActiveModel {
         key: Set("GRIT".to_string()),
-        name: Set("GritShield Engine".to_string()),
+        name: Set("Gritton Engine".to_string()),
         description: Set(Some(
             "Security Framework and Jira Clone core platform".to_string(),
         )),

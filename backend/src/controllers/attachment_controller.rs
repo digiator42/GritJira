@@ -1,9 +1,9 @@
 use crate::repositories::attachment::AttachmentRepository;
 use crate::security::caps::{IssueEdit, ViewBoard};
 use crate::services::attachment_service::AttachmentService;
-use gritshield::http::response::HttpStatus;
-use gritshield::prelude::*;
-use gritshield::GritSanitizer;
+use gritton::http::response::HttpStatus;
+use gritton::prelude::*;
+use gritton::GritSanitizer;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 use base64::Engine as _;

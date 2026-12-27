@@ -1,13 +1,13 @@
 # Grit Jira
 
-A Jira-style project management and issue-tracking application. Rust (GritShield)
+A Jira-style project management and issue-tracking application. Rust (Gritton)
 backend exposing a JSON API over PostgreSQL, plus a modern Next.js frontend.
 
 ## Repository Layout
 
 ```
 GritJira/
-├── backend/    Rust GritShield API (controllers, services, repositories, migrations)
+├── backend/    Rust Gritton API (controllers, services, repositories, migrations)
 └── frontend/   Next.js 15 (App Router) + React + Tailwind UI
 ```
 
@@ -28,7 +28,7 @@ GritJira/
 
 ## Technology Stack
 
-- **Backend**: Rust, GritShield framework, SeaORM, PostgreSQL
+- **Backend**: Rust, Gritton framework, SeaORM, PostgreSQL
   (migrations auto-run on startup, seed data included)
 - **Frontend**: Next.js 15, React 19, Tailwind CSS, TypeScript
 - **API**: JSON under `/api/v1`, session auth (`GSESSION_ID` cookie); the

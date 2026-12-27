@@ -1,5 +1,5 @@
-use gritshield::{GritModel, GritRelation};
-use gritshield::deps::sea_orm::entity::prelude::*;
+use gritton::{GritModel, GritRelation};
+use gritton::deps::sea_orm::entity::prelude::*;
 use serde::{Deserialize, Serialize};
 use chrono::NaiveDateTime;
 

@@ -1,5 +1,5 @@
 use crate::repositories::attachment::AttachmentRepository;
-use gritshield::GritComponent;
+use gritton::GritComponent;
 use std::env;
 use std::fs;
 use std::io;

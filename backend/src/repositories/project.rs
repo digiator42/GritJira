@@ -1,6 +1,6 @@
 use chrono::Utc;
-use gritshield::GritAdmin;
-use gritshield::GritComponent;
+use gritton::GritAdmin;
+use gritton::GritComponent;
 use sea_orm::ActiveModelTrait;
 use sea_orm::ActiveValue::Set;
 use sea_orm::DatabaseConnection;

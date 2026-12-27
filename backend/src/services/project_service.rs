@@ -4,8 +4,8 @@ use crate::models::project::{
 use crate::models::workflow::{self, ActiveModel as WorkflowActiveModel};
 use crate::repositories::project::ProjectRepository;
 use chrono::Utc;
-use gritshield::GritComponent;
-use gritshield::database::GritRepository;
+use gritton::GritComponent;
+use gritton::database::GritRepository;
 use sea_orm::{ActiveModelTrait, DatabaseConnection, Set};
 use std::sync::Arc;
 

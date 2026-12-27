@@ -1,7 +1,7 @@
 use crate::models::{WorkflowStepModel, workflow};
-use gritshield::GritAdmin;
-use gritshield::GritComponent;
-use gritshield::database::GritRepository;
+use gritton::GritAdmin;
+use gritton::GritComponent;
+use gritton::database::GritRepository;
 use crate::models::WorkflowStep;
 use sea_orm::{ActiveModelTrait, DbErr, DatabaseConnection, EntityTrait, QueryFilter, QueryOrder, Set};
 
@@ -16,7 +16,7 @@ pub struct WorkflowRepository {
 }
 
 impl WorkflowRepository {
-    /// Fetch steps ordered by board position using GritShield QueryBuilder
+    /// Fetch steps ordered by board position using Gritton QueryBuilder
     pub async fn find_steps_by_project(
         &self,
         project_id: i32,

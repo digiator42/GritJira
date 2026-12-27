@@ -4,8 +4,8 @@ use crate::repositories::issue::IssueRepository;
 use crate::repositories::sprint::SprintRepository;
 use crate::repositories::workflow::WorkflowRepository;
 use crate::services::workflow_engine::WorkflowEngine;
-use gritshield::GritComponent;
-use gritshield::database::GritRepository;
+use gritton::GritComponent;
+use gritton::database::GritRepository;
 use sea_orm::{DatabaseConnection, DbErr};
 use std::sync::Arc;
 

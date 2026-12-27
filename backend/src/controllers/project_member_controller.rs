@@ -1,8 +1,8 @@
 // src/controllers/project_member_controller.rs
 use std::sync::Arc;
-use gritshield::GritSanitizer;
+use gritton::GritSanitizer;
 use serde::{Deserialize, Serialize};
-use gritshield::{
+use gritton::{
     http::response::HttpStatus,
     prelude::*,
 };
