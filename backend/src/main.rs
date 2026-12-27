@@ -2,6 +2,7 @@ use gritton::core::AutoWire;
 use gritton::core::Gritton;
 use gritton::database::{DbConfig, DbManager};
 use gritton::middleware::AuthMiddleware;
+use gritton::security::jwt::JwtHandler;
 use gritton::{catch, inject, prelude::*};
 use sea_orm::DatabaseConnection;
 use security::caps::*;
@@ -31,6 +32,13 @@ pub async fn handle_not_found(ctx: RequestContext) -> Response {
     }))
 }
 
+async fn health(_ctx: RequestContext) -> Response {
+    Response::json_ok(&serde_json::json!({
+        "service": "gritjira-backend",
+        "status": "ok",
+    }))
+}
+
 #[launch]
 async fn main() {
     // Initialize the engine configuration setup matrix
@@ -47,15 +55,20 @@ async fn main() {
     }
 
     let router = Router::new()
-        .add_middleware(AuthMiddleware::new_session(
+        .add_middleware(AuthMiddleware::new_jwt(
+            JwtHandler::new(&controllers::auth_controller::jwt_secret()),
             vec![
                 "/static/**".to_string(),
-                "/api/v1/auth/**".to_string(),
+                "/api/v1/auth/login".to_string(),
+                "/api/v1/auth/register".to_string(),
+                "/api/v1/auth/logout".to_string(),
                 "/admin/**".to_string(),
+                "/health".to_string(),
             ],
             None,
         ))
-        .mount_db(shared_db.clone());
+        .mount_db(shared_db.clone())
+        .route(("/health", HttpMethod::GET, health));
 
     let dot_schema = AutoWire::export_dot();
     println!("[DI CONTAINER] Dependency Injection Graph:\n{}", dot_schema);
