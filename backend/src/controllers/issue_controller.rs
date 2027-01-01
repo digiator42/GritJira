@@ -42,7 +42,7 @@ impl IssueController {
     #[get("/:id")]
     #[cap(ViewBoard)]
     pub async fn get_issue(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         comment_repo: Arc<CommentRepository>,
         attachment_repo: Arc<AttachmentRepository>,
@@ -88,7 +88,7 @@ impl IssueController {
     #[get("/:id/attachments")]
     #[cap(ViewBoard)]
     pub async fn get_issue_attachments(
-        ctx: RequestContext,
+        ctx: AppContext,
         attachment_repo: Arc<AttachmentRepository>,
     ) -> Response {
         let issue_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -111,7 +111,7 @@ impl IssueController {
     #[post("/:id/attachments")]
     #[cap(IssueEdit)]
     pub async fn upload_attachment(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         attachment_repo: Arc<AttachmentRepository>,
         attachment_service: Arc<AttachmentService>,
@@ -189,7 +189,7 @@ storage_key.clone(),
     #[post("")]
     #[cap(IssueCreate)]
     pub async fn create_issue(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         project_service: Arc<ProjectService>,
         activity_log_repo: Arc<ActivityLogRepository>,
@@ -281,7 +281,7 @@ storage_key.clone(),
     #[patch("/:id/step")]
     #[cap(IssueEdit)]
     pub async fn move_step(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
@@ -340,7 +340,7 @@ storage_key.clone(),
     #[post("/:id/comments")]
     #[cap(IssueEdit)]
     pub async fn add_comment(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
@@ -404,7 +404,7 @@ storage_key.clone(),
     #[get("/search")]
     #[cap(ViewBoard)]
     pub async fn search_issues(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         jql_parser: Arc<JqlParser>,
     ) -> Response {
@@ -434,7 +434,7 @@ storage_key.clone(),
     #[patch("/:id/assignee")]
     #[cap(IssueEdit)]
     pub async fn assign_issue(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         activity_log_repo: Arc<ActivityLogRepository>,
         webhook_service: Arc<WebhookService>,
@@ -506,7 +506,7 @@ storage_key.clone(),
     #[post("/:id/time")]
     #[cap(IssueEdit)]
     pub async fn log_time(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
@@ -556,7 +556,7 @@ storage_key.clone(),
     #[delete("/:id")]
     #[cap(IssueEdit)]
     pub async fn delete_issue(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
@@ -604,7 +604,7 @@ storage_key.clone(),
     #[patch("/:id")]
     #[cap(IssueEdit)]
     pub async fn update_issue(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {

@@ -32,7 +32,7 @@ impl WebhookController {
     #[get("")]
     #[cap(ProjectAdmin)]
     pub async fn list(
-        ctx: RequestContext,
+        ctx: AppContext,
         webhook_repo: Arc<WebhookRepository>,
     ) -> Response {
         let project_id = get_project_context(&ctx);
@@ -52,7 +52,7 @@ impl WebhookController {
     #[post("")]
     #[cap(ProjectAdmin)]
     pub async fn create(
-        ctx: RequestContext,
+        ctx: AppContext,
         webhook_repo: Arc<WebhookRepository>,
     ) -> Response {
         let project_id = get_project_context(&ctx);
@@ -84,7 +84,7 @@ impl WebhookController {
     #[delete("/:id")]
     #[cap(ProjectAdmin)]
     pub async fn delete(
-        ctx: RequestContext,
+        ctx: AppContext,
         webhook_repo: Arc<WebhookRepository>,
     ) -> Response {
         let webhook_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {

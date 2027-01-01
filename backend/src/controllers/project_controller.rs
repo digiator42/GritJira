@@ -149,7 +149,7 @@ impl ProjectController {
     #[get("")]
     #[cap(ViewBoard)]
     pub async fn list_projects(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_service: Arc<ProjectService>,
     ) -> Response {
         let user_id = ctx.get_user_id().and_then(|id| id.parse().ok());
@@ -175,7 +175,7 @@ impl ProjectController {
     #[get("/:id")]
     #[cap(ViewBoard)]
     pub async fn get_project(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_service: Arc<ProjectService>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -200,7 +200,7 @@ impl ProjectController {
     #[post("")]
     #[cap(ProjectAdmin)]
     pub async fn create_project(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_service: Arc<ProjectService>,
     ) -> Response {
         let payload = match ctx.json::<CreateProjectPayload>().await {
@@ -243,7 +243,7 @@ impl ProjectController {
     #[patch("/:id")]
     #[cap(ProjectAdmin)]
     pub async fn update_project(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_service: Arc<ProjectService>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -285,7 +285,7 @@ impl ProjectController {
     #[delete("/:id")]
     #[cap(ProjectAdmin)]
     pub async fn delete_project(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_service: Arc<ProjectService>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -310,7 +310,7 @@ impl ProjectController {
     #[get("/:id/issues")]
     #[cap(ViewBoard)]
     pub async fn get_project_issues(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_service: Arc<ProjectService>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -338,7 +338,7 @@ impl ProjectController {
     #[get("/search")]
     #[cap(ViewBoard)]
     pub async fn search_projects(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_service: Arc<ProjectService>,
     ) -> Response {
         let query = ctx
@@ -372,7 +372,7 @@ impl ProjectController {
     #[get("/:id/workflow")]
     #[cap(ViewBoard)]
     pub async fn get_workflow(
-        ctx: RequestContext,
+        ctx: AppContext,
         workflow_repo: Arc<WorkflowRepository>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -396,7 +396,7 @@ impl ProjectController {
     #[post("/:id/workflow/steps")]
     #[cap(ProjectAdmin)]
     pub async fn add_workflow_step(
-        ctx: RequestContext,
+        ctx: AppContext,
         workflow_repo: Arc<WorkflowRepository>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -428,7 +428,7 @@ impl ProjectController {
     #[post("/:id/workflow/default")]
     #[cap(ProjectAdmin)]
     pub async fn ensure_default_workflow(
-        ctx: RequestContext,
+        ctx: AppContext,
         workflow_repo: Arc<WorkflowRepository>,
         project_service: Arc<ProjectService>,
     ) -> Response {
@@ -474,7 +474,7 @@ impl ProjectController {
     #[patch("/:project_id/workflow/:step_id")]
     #[cap(ProjectAdmin)]
     pub async fn update_workflow_step(
-        ctx: RequestContext,
+        ctx: AppContext,
         workflow_repo: Arc<WorkflowRepository>,
     ) -> Response {
         let step_id: i32 = match ctx.params.get("step_id").and_then(|p| p.parse().ok()) {
@@ -505,7 +505,7 @@ impl ProjectController {
     #[post("/:project_id/workflow/:step_id/toggle")]
     #[cap(ProjectAdmin)]
     pub async fn toggle_workflow_step(
-        ctx: RequestContext,
+        ctx: AppContext,
         workflow_repo: Arc<WorkflowRepository>,
     ) -> Response {
         let step_id: i32 = match ctx.params.get("step_id").and_then(|p| p.parse().ok()) {
@@ -530,7 +530,7 @@ impl ProjectController {
     #[delete("/:project_id/workflow/:step_id")]
     #[cap(ProjectAdmin)]
     pub async fn delete_workflow_step(
-        ctx: RequestContext,
+        ctx: AppContext,
         workflow_repo: Arc<WorkflowRepository>,
     ) -> Response {
         let step_id: i32 = match ctx.params.get("step_id").and_then(|p| p.parse().ok()) {
@@ -560,7 +560,7 @@ impl ProjectController {
     #[get("/:id/issue-types")]
     #[cap(ViewBoard)]
     pub async fn get_issue_types(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_type_repo: Arc<IssueTypeRepository>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -588,7 +588,7 @@ impl ProjectController {
     #[post("/:id/issue-types")]
     #[cap(ProjectAdmin)]
     pub async fn create_issue_type(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_type_repo: Arc<IssueTypeRepository>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
@@ -635,7 +635,7 @@ impl ProjectController {
     #[patch("/:project_id/issue-types/:type_id")]
     #[cap(ProjectAdmin)]
     pub async fn update_issue_type(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_type_repo: Arc<IssueTypeRepository>,
     ) -> Response {
         let type_id: i32 = match ctx.params.get("type_id").and_then(|p| p.parse().ok()) {
@@ -673,7 +673,7 @@ impl ProjectController {
     #[delete("/:project_id/issue-types/:type_id")]
     #[cap(ProjectAdmin)]
     pub async fn delete_issue_type(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_type_repo: Arc<IssueTypeRepository>,
     ) -> Response {
         let type_id: i32 = match ctx.params.get("type_id").and_then(|p| p.parse().ok()) {
@@ -702,7 +702,7 @@ impl ProjectController {
     #[get("/:id/summary")]
     #[cap(ViewBoard)]
     pub async fn get_project_summary(
-        ctx: RequestContext,
+        ctx: AppContext,
         workflow_repo: Arc<WorkflowRepository>,
         issue_repo: Arc<IssueRepository>,
         issue_type_repo: Arc<IssueTypeRepository>,

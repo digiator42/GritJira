@@ -36,7 +36,7 @@ impl AttachmentController {
     #[get("/:id/content")]
     #[cap(ViewBoard)]
     pub async fn content(
-        ctx: RequestContext,
+        ctx: AppContext,
         attachment_repo: Arc<AttachmentRepository>,
         attachment_service: Arc<AttachmentService>,
     ) -> Response {
@@ -68,7 +68,7 @@ impl AttachmentController {
     #[delete("/:id")]
     #[cap(IssueEdit)]
     pub async fn delete(
-        ctx: RequestContext,
+        ctx: AppContext,
         attachment_repo: Arc<AttachmentRepository>,
         attachment_service: Arc<AttachmentService>,
     ) -> Response {

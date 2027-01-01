@@ -2,7 +2,7 @@ use chrono::Utc;
 use gritton::GritComponent;
 use gritton::GritJobExt;
 use gritton::database::repository::JqlCompiler;
-use gritton::routing::RequestContext;
+use gritton::routing::AppContext;
 use sea_orm::ActiveValue::Set;
 use sea_orm::DatabaseConnection;
 use sea_orm::DbErr;
@@ -51,7 +51,7 @@ impl IssueService {
         payload: CreateIssuePayload,
         project_id: i32,
         reporter_id: i32,
-        ctx: &gritton::routing::RequestContext,
+        ctx: &gritton::routing::AppContext,
     ) -> Result<issue::Model, DbErr> {
         let active_sprint_id = self
             .sprint_repo
@@ -110,7 +110,7 @@ impl IssueService {
         issue_id: i32,
         target_step_id: i32,
         actor_id: i32,
-        ctx: &RequestContext,
+        ctx: &AppContext,
     ) -> Result<issue::Model, DbErr> {
         // Capture the current step for transition telemetry; fall back to 0
         // for issues not attached to a workflow step (e.g. the backlog).
@@ -139,7 +139,7 @@ impl IssueService {
         issue_id: i32,
         payload: AddCommentPayload,
         author_id: i32,
-        ctx: &gritton::routing::RequestContext,
+        ctx: &gritton::routing::AppContext,
     ) -> Result<comment::Model, DbErr> {
         let comment = self
             .comment_repo
@@ -203,7 +203,7 @@ impl IssueService {
         reporter_id: i32,
         step_id: i32,
         project_key: &str,
-        ctx: &RequestContext,
+        ctx: &AppContext,
     ) -> Result<IssueModel, String> {
         // Generate issue key from the project's real key (e.g. GRIT-1)
         let project_key = if project_key.is_empty() {

@@ -79,7 +79,7 @@ pub struct AuthController;
 impl AuthController {
     #[post("/login")]
     pub async fn handle_login(
-        ctx: RequestContext,
+        ctx: AppContext,
         user_repo: Arc<UserRepository>,
         project_repo: Arc<ProjectRepository>,
         project_member_repo: Arc<ProjectMemberRepository>,
@@ -171,7 +171,7 @@ impl AuthController {
 
     #[post("/register")]
     pub async fn handle_register(
-        ctx: RequestContext,
+        ctx: AppContext,
         user_repo: Arc<UserRepository>,
         project_repo: Arc<ProjectRepository>,
         project_member_repo: Arc<ProjectMemberRepository>,
@@ -232,7 +232,7 @@ impl AuthController {
     /// claims (falls back to session). 401 JSON when anonymous.
     #[get("/me")]
     pub async fn me(
-        ctx: RequestContext,
+        ctx: AppContext,
         user_repo: Arc<UserRepository>,
         project_repo: Arc<ProjectRepository>,
     ) -> Response {
@@ -280,7 +280,7 @@ impl AuthController {
 
     /// POST /api/v1/auth/logout - Stateless JWT: the client discards the token.
     #[post("/logout")]
-    pub async fn logout(_ctx: RequestContext) -> Response {
+    pub async fn logout(_ctx: AppContext) -> Response {
         Response::json(
             HttpStatus::Ok,
             &serde_json::json!({

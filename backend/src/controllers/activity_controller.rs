@@ -20,7 +20,7 @@ impl ActivityController {
     #[get("/projects/:project_id")]
     #[cap(ViewBoard)]
     pub async fn get_activity(
-        ctx: RequestContext,
+        ctx: AppContext,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("project_id").and_then(|p| p.parse().ok()) {
@@ -49,7 +49,7 @@ impl NotificationController {
     #[get("")]
     #[cap(ViewBoard)]
     pub async fn get_notifications(
-        ctx: RequestContext,
+        ctx: AppContext,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
         let project_id = get_project_context(&ctx);
@@ -80,7 +80,7 @@ impl NotificationController {
     #[get("/unread")]
     #[cap(ViewBoard)]
     pub async fn get_unread(
-        ctx: RequestContext,
+        ctx: AppContext,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
         let project_id = get_project_context(&ctx);
@@ -105,7 +105,7 @@ impl NotificationController {
     #[post("/read")]
     #[cap(ViewBoard)]
     pub async fn mark_read(
-        ctx: RequestContext,
+        ctx: AppContext,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
         let project_id = get_project_context(&ctx);

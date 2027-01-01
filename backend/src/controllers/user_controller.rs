@@ -62,7 +62,7 @@ impl UserController {
     #[get("")]
     #[cap(ViewBoard)]
     pub async fn list_users(
-        _ctx: RequestContext,
+        _ctx: AppContext,
         user_repo: Arc<UserRepository>,
     ) -> Response {
         // Query users using GritRepository's default fetch
@@ -85,7 +85,7 @@ impl UserController {
     #[patch("/me")]
     #[cap(ViewBoard)]
     pub async fn update_me(
-        ctx: RequestContext,
+        ctx: AppContext,
         user_repo: Arc<UserRepository>,
     ) -> Response {
         let user_id: i32 = match ctx
@@ -131,7 +131,7 @@ impl UserController {
     #[post("/me/password")]
     #[cap(ViewBoard)]
     pub async fn change_password(
-        ctx: RequestContext,
+        ctx: AppContext,
         user_repo: Arc<UserRepository>,
     ) -> Response {
         let user_id: i32 = match ctx

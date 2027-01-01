@@ -23,7 +23,7 @@ impl SprintController {
     #[get("/projects/:project_id")]
     #[cap(ViewBoard)]
     pub async fn get_sprints(
-        ctx: RequestContext,
+        ctx: AppContext,
         sprint_repo: Arc<SprintRepository>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("project_id").and_then(|p| p.parse().ok()) {
@@ -52,7 +52,7 @@ impl SprintController {
     #[post("/projects/:project_id")]
     #[cap(ProjectAdmin)]
     pub async fn create_sprint(
-        ctx: RequestContext,
+        ctx: AppContext,
         sprint_repo: Arc<SprintRepository>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("project_id").and_then(|p| p.parse().ok()) {
@@ -84,7 +84,7 @@ impl SprintController {
     #[post("/:id/start")]
     #[cap(ProjectAdmin)]
     pub async fn start_sprint(
-        ctx: RequestContext,
+        ctx: AppContext,
         sprint_repo: Arc<SprintRepository>,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
@@ -128,7 +128,7 @@ impl SprintController {
     #[post("/:id/complete")]
     #[cap(ProjectAdmin)]
     pub async fn complete_sprint(
-        ctx: RequestContext,
+        ctx: AppContext,
         sprint_repo: Arc<SprintRepository>,
         activity_log_repo: Arc<ActivityLogRepository>,
     ) -> Response {
@@ -171,7 +171,7 @@ impl SprintController {
     /// POST /api/v1/sprints/:id/reopen - Reactivate a completed sprint
     #[post("/:id/reopen")]
     #[cap(ProjectAdmin)]
-    pub async fn reopen_sprint(ctx: RequestContext, sprint_repo: Arc<SprintRepository>) -> Response {
+    pub async fn reopen_sprint(ctx: AppContext, sprint_repo: Arc<SprintRepository>) -> Response {
         let sprint_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
             Some(id) => id,
             None => return Response::bad_request("Invalid sprint ID"),
@@ -192,7 +192,7 @@ impl SprintController {
     /// DELETE /api/v1/sprints/:id - Delete sprint
     #[delete("/:id")]
     #[cap(ProjectAdmin)]
-    pub async fn delete_sprint(ctx: RequestContext, sprint_repo: Arc<SprintRepository>) -> Response {
+    pub async fn delete_sprint(ctx: AppContext, sprint_repo: Arc<SprintRepository>) -> Response {
         let sprint_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {
             Some(id) => id,
             None => return Response::bad_request("Invalid sprint ID"),
@@ -215,7 +215,7 @@ impl SprintController {
     #[patch("/:id")]
     #[cap(ProjectAdmin)]
     pub async fn update_sprint(
-        ctx: RequestContext,
+        ctx: AppContext,
         sprint_repo: Arc<SprintRepository>,
     ) -> Response {
         let sprint_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {

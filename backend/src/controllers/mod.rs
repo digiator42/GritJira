@@ -1,4 +1,4 @@
-use gritton::routing::RequestContext;
+use gritton::routing::AppContext;
 
 pub mod auth_controller;
 pub mod backlog_controller;
@@ -16,7 +16,7 @@ pub mod attachment_controller;
 ///
 /// Priority: `?project_id=` query param (direct navigation) > session
 /// `current_project_id` > project 1.
-pub fn get_project_context(ctx: &RequestContext) -> i32 {
+pub fn get_project_context(ctx: &AppContext) -> i32 {
     if let Some(id) = ctx
         .query
         .get("project_id")
@@ -36,7 +36,7 @@ pub fn get_project_context(ctx: &RequestContext) -> i32 {
 }
 
 /// Resolve the active project key from session state.
-pub fn get_project_key(ctx: &RequestContext) -> String {
+pub fn get_project_key(ctx: &AppContext) -> String {
     ctx.get_session_data("current_project_key")
         .unwrap_or_else(|| "DEFAULT".to_string())
 }

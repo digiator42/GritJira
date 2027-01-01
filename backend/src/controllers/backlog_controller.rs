@@ -38,7 +38,7 @@ impl BacklogController {
     #[get("/projects/:project_id")]
     #[cap(ViewBoard)]
     pub async fn get_backlog(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_service: Arc<IssueService>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("project_id").and_then(|p| p.parse().ok()) {
@@ -75,7 +75,7 @@ impl BacklogController {
     #[post("/issues/:id/assign-sprint")]
     #[cap(ViewBoard)]
     pub async fn assign_issue_sprint(
-        ctx: RequestContext,
+        ctx: AppContext,
         issue_repo: Arc<IssueRepository>,
     ) -> Response {
         let issue_id: i32 = match ctx.params.get("id").and_then(|p| p.parse().ok()) {

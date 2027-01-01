@@ -35,7 +35,7 @@ impl ProjectMemberController {
     #[get("/:project_id/members")]
     #[cap(ViewBoard)]
     pub async fn list_members(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_member_repo: Arc<ProjectMemberRepository>,
     ) -> Response {
         let project_id: i32 = match ctx.params.get("project_id").and_then(|p| p.parse().ok()) {
@@ -91,7 +91,7 @@ impl ProjectMemberController {
     #[post("/:project_id/members")]
     #[cap(ProjectAdmin)]
     pub async fn add_member(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_member_repo: Arc<ProjectMemberRepository>,
         user_repo: Arc<UserRepository>,
     ) -> Response {
@@ -141,7 +141,7 @@ impl ProjectMemberController {
     #[delete("/:project_id/members/:member_id")]
     #[cap(ProjectAdmin)]
     pub async fn remove_member(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_member_repo: Arc<ProjectMemberRepository>,
     ) -> Response {
         let _project_id: i32 = match ctx.params.get("project_id").and_then(|p| p.parse().ok()) {
@@ -171,7 +171,7 @@ impl ProjectMemberController {
     #[patch("/:project_id/members/:member_id")]
     #[cap(ProjectAdmin)]
     pub async fn update_member_role(
-        ctx: RequestContext,
+        ctx: AppContext,
         project_member_repo: Arc<ProjectMemberRepository>,
     ) -> Response {
         let _project_id: i32 = match ctx.params.get("project_id").and_then(|p| p.parse().ok()) {

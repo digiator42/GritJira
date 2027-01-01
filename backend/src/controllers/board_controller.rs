@@ -34,7 +34,7 @@ impl BoardController {
     /// `{ sprint_id, project_id, columns: [{ step, issues }] }`
     #[get("/sprints/:sprint_id")]
     #[cap(ViewBoard)]
-    pub async fn get_board(ctx: RequestContext, board_service: Arc<BoardService>) -> Response {
+    pub async fn get_board(ctx: AppContext, board_service: Arc<BoardService>) -> Response {
         let sprint_id: i32 = match ctx.params.get("sprint_id").and_then(|p| p.parse().ok()) {
             Some(id) => id,
             None => return Response::bad_request("Invalid or missing sprint ID"),
@@ -74,7 +74,7 @@ impl BoardController {
     #[post("/issues/:id/move")]
     #[cap(IssueEdit)]
     pub async fn move_issue(
-        ctx: RequestContext,
+        ctx: AppContext,
         board_service: Arc<BoardService>,
         issue_service: Arc<IssueService>,
         activity_log_repo: Arc<ActivityLogRepository>,
@@ -167,7 +167,7 @@ impl BoardController {
     #[get("/sprints/:sprint_id/burndown")]
     #[cap(ViewBoard)]
     pub async fn get_burndown(
-        ctx: RequestContext,
+        ctx: AppContext,
         board_service: Arc<BoardService>,
         sprint_repo: Arc<SprintRepository>,
     ) -> Response {
@@ -295,7 +295,7 @@ impl BoardController {
     /// POST /api/v1/board/trigger-burndown?project_id=N&sprint_id=N
     #[post("/trigger-burndown")]
     #[cap(ProjectAdmin)]
-    pub async fn trigger_burndown(ctx: RequestContext) -> Response {
+    pub async fn trigger_burndown(ctx: AppContext) -> Response {
         let sprint_id = ctx
             .query
             .get("sprint_id")

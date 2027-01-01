@@ -24,7 +24,7 @@ fn auto_wire(db: DatabaseConnection) {
 }
 
 #[catch(status = 404)]
-pub async fn handle_not_found(ctx: RequestContext) -> Response {
+pub async fn handle_not_found(ctx: AppContext) -> Response {
     Response::json_not_found(&serde_json::json!({
         "error": "Not found",
         "message": format!("No route matches {}", ctx.req.path),
@@ -32,7 +32,7 @@ pub async fn handle_not_found(ctx: RequestContext) -> Response {
     }))
 }
 
-async fn health(_ctx: RequestContext) -> Response {
+async fn health(_ctx: AppContext) -> Response {
     Response::json_ok(&serde_json::json!({
         "service": "gritjira-backend",
         "status": "ok",
