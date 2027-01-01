@@ -1,4 +1,4 @@
-use gritton::{job, GritJob};
+use gritton::{job_handler, GritJob};
 use serde::{Deserialize, Serialize};
 
 // ============================================================
@@ -10,9 +10,9 @@ pub struct SendIssueDigestJob {
     pub recipient_emails: Vec<String>,
 }
 
-#[job(retries = 5)]
+#[job_handler(retries = 5)]
 impl SendIssueDigestJob {
-    pub async fn perform(&self) -> Result<(), String> {
+    pub async fn handle(&self) -> Result<(), String> {
         println!(
             "[JOB: Digest] Dispatching notifications for Issue #{} to {} recipients",
             self.issue_id,
@@ -31,9 +31,9 @@ pub struct ExportProjectArchiveJob {
     pub export_format: String, // "json" or "csv"
 }
 
-#[job(retries = 2)]
+#[job_handler(retries = 2)]
 impl ExportProjectArchiveJob {
-    pub async fn perform(&self) -> Result<(), String> {
+    pub async fn handle(&self) -> Result<(), String> {
         println!(
             "[JOB: Export] Compiling archive for Project #{} in {} format",
             self.project_id, self.export_format

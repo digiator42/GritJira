@@ -1,4 +1,4 @@
-use gritton::{job, GritJob};
+use gritton::{job_handler, GritJob};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, GritJob)]
@@ -7,9 +7,9 @@ pub struct GenerateSprintBurndownJob {
     pub project_id: i32,
 }
 
-#[job(retries = 3)]
+#[job_handler(retries = 3)]
 impl GenerateSprintBurndownJob {
-    pub async fn perform(&self) -> Result<(), String> {
+    pub async fn handle(&self) -> Result<(), String> {
         println!(
             "[JOB: Burndown] Recalculating burn-down chart for Sprint #{} (Project #{})",
             self.sprint_id, self.project_id

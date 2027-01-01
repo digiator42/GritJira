@@ -1,4 +1,4 @@
-use gritton::event;
+use gritton::event_handler;
 use gritton::GritEvent;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -16,7 +16,7 @@ pub struct IssueCreated {
 
 pub struct IssueCreatedNotifier;
 
-#[event]
+#[event_handler]
 impl IssueCreatedNotifier {
     pub async fn handle(&self, event: Arc<IssueCreated>) {
         println!(
@@ -41,7 +41,7 @@ pub struct IssueTransitioned {
 pub struct AuditLogHandler;
 pub struct SprintMetricHandler;
 
-#[event]
+#[event_handler]
 impl AuditLogHandler {
     pub async fn handle(&self, event: Arc<IssueTransitioned>) {
         println!(
@@ -51,7 +51,7 @@ impl AuditLogHandler {
     }
 }
 
-#[event]
+#[event_handler]
 impl SprintMetricHandler {
     pub async fn handle(&self, event: Arc<IssueTransitioned>) {
         println!(
@@ -73,7 +73,7 @@ pub struct CommentAdded {
 
 pub struct CommentNotificationHandler;
 
-#[event]
+#[event_handler]
 impl CommentNotificationHandler {
     pub async fn handle(&self, event: Arc<CommentAdded>) {
         println!(
